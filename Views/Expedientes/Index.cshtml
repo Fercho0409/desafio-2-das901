@@ -1,0 +1,73 @@
+@model IEnumerable<ColegioSanJose.Models.Expediente>
+@{ ViewData["Title"] = "Expedientes"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-file-alt me-2 text-secondary"></i>Expedientes</h2>
+    <a asp-action="Create" class="btn btn-secondary">
+        <i class="fas fa-plus me-1"></i>Nuevo Expediente
+    </a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">Buscar por nombre de alumno</label>
+                <input type="text" name="buscarAlumno" value="@ViewBag.BuscarAlumno"
+                       class="form-control" placeholder="Ej: Carlos García..." />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Filtrar por materia</label>
+                <select name="materiaId" asp-items="ViewBag.Materias" class="form-select">
+                    <option value="">— Todas las materias —</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100"><i class="fas fa-search me-1"></i>Filtrar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100"><i class="fas fa-times me-1"></i>Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-secondary">
+                <tr>
+                    <th>Alumno</th>
+                    <th>Materia</th>
+                    <th>Nota Final</th>
+                    <th>Observaciones</th>
+                    <th>Fecha</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td>@e.Alumno?.NombreCompleto</td>
+                        <td>@e.Materia?.Nombre</td>
+                        <td>
+                            <span class="badge @(e.NotaFinal >= 6 ? "bg-success" : "bg-danger") fs-6">
+                                @e.NotaFinal
+                            </span>
+                        </td>
+                        <td class="text-muted small">@e.Observaciones</td>
+                        <td class="small">@e.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@e.Id" class="btn btn-sm btn-outline-info me-1"><i class="fas fa-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-sm btn-outline-warning me-1"><i class="fas fa-edit"></i></a>
+                            <a asp-action="Delete" asp-route-id="@e.Id" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-4">No se encontraron expedientes.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

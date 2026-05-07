@@ -1,0 +1,46 @@
+@model ColegioSanJose.Models.Materia
+@{ ViewData["Title"] = "Detalle de Materia"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-book me-2"></i>@Model.Nombre</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Código</dt>
+                    <dd class="col-sm-9"><span class="badge bg-success fs-6">@Model.Codigo</span></dd>
+                    <dt class="col-sm-3">Nombre</dt>
+                    <dd class="col-sm-9">@Model.Nombre</dd>
+                    <dt class="col-sm-3">Descripción</dt>
+                    <dd class="col-sm-9">@(Model.Descripcion ?? "—")</dd>
+                </dl>
+                <hr />
+                <h6 class="fw-bold"><i class="fas fa-users me-2 text-success"></i>Alumnos Inscritos</h6>
+                @if (Model.Expedientes.Any())
+                {
+                    <table class="table table-sm table-bordered mt-2">
+                        <thead class="table-light">
+                            <tr><th>Alumno</th><th>Nota Final</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var e in Model.Expedientes)
+                            {
+                                <tr>
+                                    <td>@e.Alumno?.NombreCompleto</td>
+                                    <td><span class="badge @(e.NotaFinal >= 6 ? "bg-success" : "bg-danger")">@e.NotaFinal</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else { <p class="text-muted">No hay alumnos inscritos en esta materia.</p> }
+                <div class="d-flex gap-2 mt-3">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning"><i class="fas fa-edit me-1"></i>Editar</a>
+                    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

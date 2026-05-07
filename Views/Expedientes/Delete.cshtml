@@ -1,0 +1,25 @@
+@model ColegioSanJose.Models.Expediente
+@{ ViewData["Title"] = "Eliminar Expediente"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Confirmar Eliminación</h5>
+            </div>
+            <div class="card-body">
+                <p>¿Está seguro que desea eliminar este expediente?</p>
+                <dl class="row">
+                    <dt class="col-sm-4">Alumno</dt><dd class="col-sm-8">@Model.Alumno?.NombreCompleto</dd>
+                    <dt class="col-sm-4">Materia</dt><dd class="col-sm-8">@Model.Materia?.Nombre</dd>
+                    <dt class="col-sm-4">Nota Final</dt><dd class="col-sm-8">@Model.NotaFinal</dd>
+                </dl>
+                <form asp-action="Delete" class="d-flex gap-2 mt-3">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i>Sí, Eliminar</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-times me-1"></i>Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
